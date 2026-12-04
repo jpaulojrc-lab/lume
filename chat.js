@@ -14,22 +14,23 @@
 
   function replyFor(text) {
     var value = text.toLowerCase();
+    var prefix = 'Simulação (exemplo): ';
     if (value.indexOf('cartão') !== -1 || value.indexOf('cartao') !== -1) {
-      return 'Seu cartão terminou o mês com R$ 1.284,00 em gastos. A maior parte foi em alimentação e transporte — posso detalhar qualquer categoria.';
+      return prefix + 'nos dados fictícios, o cartão terminou o mês com R$ 1.284,00 em gastos. A maior parte foi em alimentação e transporte — posso detalhar qualquer categoria de exemplo.';
     }
     if (value.indexOf('conta') !== -1 || value.indexOf('banco') !== -1) {
-      return 'Você tem 3 contas conectadas e todas estão sincronizadas. Nenhuma ação necessária: seus dados estão protegidos com criptografia bancária.';
+      return prefix + '3 contas de exemplo, sincronizadas apenas nesta demonstração. Nenhuma conta real foi conectada.';
     }
     if (value.indexOf('economi') !== -1) {
-      return 'Você já economizou 18% este mês. Um bom próximo passo é reduzir pedidos de delivery para 2 por semana — isso pode economizar mais R$ 160,00 até o fim do mês.';
+      return prefix + 'nos dados fictícios, você já economizou 18% este mês. Um bom próximo passo de exemplo é reduzir pedidos de delivery para 2 por semana — isso pode economizar mais R$ 160,00 até o fim do mês.';
     }
     if (value.indexOf('invest') !== -1) {
-      return 'Com R$ 320,00 livres este mês, você poderia começar uma reserva de emergência. Seus agentes podem acompanhar esse objetivo junto com você.';
+      return prefix + 'com R$ 320,00 fictícios livres este mês, você poderia começar uma reserva de emergência. Os agentes de exemplo podem acompanhar esse objetivo ilustrativo.';
     }
     if (value.indexOf('delivery') !== -1 || value.indexOf('comida') !== -1) {
-      return 'Você gastou R$ 486,00 com delivery este mês em 14 pedidos, 18% menos que no mês anterior.';
+      return prefix + 'nos dados fictícios, você gastou R$ 486,00 com delivery este mês em 14 pedidos, 18% menos que no mês anterior.';
     }
-    return 'Entendi! Analisei suas transações e encontrei um padrão interessante: seus gastos estão 18% menores que no mês passado. Quer que eu detalhe alguma categoria?';
+    return prefix + 'analisei as transações de exemplo e encontrei um padrão ilustrativo: os gastos fictícios estão 18% menores que no mês passado. Quer que eu detalhe alguma categoria?';
   }
 
   function addMessage(text, fromUser) {
@@ -106,7 +107,7 @@
       item.classList.add('is-active');
       item.setAttribute('aria-current', 'page');
       var label = item.textContent.trim();
-      addMessage('Abrindo ' + label + ' — demonstração local.', false);
+      addMessage('Esta é uma demonstração visual. A seção ' + label + ' não contém dados reais.', false);
       if (window.matchMedia('(max-width: 760px)').matches) setMenu(false);
     });
   });

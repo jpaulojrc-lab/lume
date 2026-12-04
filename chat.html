@@ -145,6 +145,21 @@
     }
     .pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 10px var(--brand); }
     .status { font-size: .74rem; color: var(--muted-2); }
+    .demo-badge {
+      display: inline-flex; align-items: center; gap: 7px; flex: none;
+      padding: 6px 11px; border-radius: 100px; font-size: .7rem; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      background: rgba(207,255,4,.1); color: var(--brand); border: 1px solid rgba(207,255,4,.35);
+    }
+    .demo-badge::before { content: '!'; display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); font-size: .68rem; }
+    .demo-banner {
+      display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(207,255,4,.07); border: 1px solid rgba(207,255,4,.28);
+      font-size: .8rem; color: var(--text);
+    }
+    .demo-banner strong { color: var(--brand); font-size: .82rem; }
+    .demo-banner span { color: var(--muted); font-size: .74rem; }
+    .demo-banner--panel { font-size: .74rem; }
     .chat { display: flex; flex-direction: column; flex: 1; min-height: 0; }
     .thread {
       flex: 1; min-height: 0; overflow-y: auto;
@@ -311,8 +326,8 @@
           <div><strong>Premium grátis</strong><span>Tudo liberado, sempre</span></div>
         </div>
         <div class="profile">
-          <div class="avatar" aria-hidden="true">M</div>
-          <div><strong>Marina</strong><span>Conta conectada</span></div>
+          <div class="avatar" aria-hidden="true">E</div>
+          <div><strong>Conta de exemplo</strong><span>Sem dados reais</span></div>
         </div>
       </div>
     </aside>
@@ -326,18 +341,23 @@
         </button>
         <div class="topbar__title">
           <h1>Conversa</h1>
-          <p>Seu dinheiro, finalmente fazendo sentido</p>
+          <p>Exemplo de interface — dados fictícios</p>
         </div>
         <div class="topbar__right">
-          <span class="status">3 agentes ativos</span>
-          <span class="pill">Premium grátis</span>
+          <span class="status">3 agentes de exemplo</span>
+          <span class="pill">Modo demonstração</span>
+          <span class="demo-badge">Dados fictícios</span>
         </div>
       </header>
 
       <section class="chat" id="conversation" aria-label="Conversa com o Lume">
         <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Mensagens da conversa">
           <div class="thread__inner">
-            <p class="day">Hoje</p>
+            <div class="demo-banner">
+              <strong>Simulação visual — dados de exemplo</strong>
+              <span>Os números, mensagens e agentes abaixo são fictícios. Nada é enviado, salvo ou conectado a uma conta real.</span>
+            </div>
+            <p class="day">Hoje · exemplo</p>
 
             <div class="msg msg--user">
               <div class="bubble">Quanto gastei com delivery esse mês?</div>
@@ -349,8 +369,8 @@
               </div>
               <div class="msg__body">
                 <div class="msg__name">Lume <span>· agora</span></div>
-                <div class="bubble">Você gastou <strong>R$ 486,00</strong> com delivery este mês em 14 pedidos. Isso é 18% menos que no mês passado — bom trabalho! A Marie separou os estabelecimentos, o Einstein comparou os preços e o Galileu projetou sua economia até o fim do mês.</div>
-                <div class="agents" aria-label="Agentes que participaram da análise">
+                <div class="bubble"><strong>Simulação (exemplo):</strong> nos dados fictícios, foram R$ 486,00 com delivery em 14 pedidos, 18% menos que no mês anterior. Os agentes fictícios Marie, Einstein e Galileu organizaram, compararam e projetaram esses números ilustrativos.</div>
+                <div class="agents" aria-label="Agentes fictícios que participaram da análise de exemplo">
                   <span class="agent-chip"><img src="assets/agent-marie.webp" alt="" /><strong>Marie</strong> · organizou os gastos</span>
                   <span class="agent-chip"><img src="assets/agent-einstein.webp" alt="" /><strong>Einstein</strong> · comparou preços</span>
                   <span class="agent-chip"><img src="assets/agent-galileu.webp" alt="" /><strong>Galileu</strong> · projetou a economia</span>
@@ -364,8 +384,8 @@
           <div class="composer-area__inner">
             <div class="chips" aria-label="Prompts rápidos">
               <button class="chip" type="button" data-prompt="Gastos com cartão">Gastos com cartão</button>
-              <button class="chip" type="button" data-prompt="Contas conectadas">Contas conectadas</button>
-              <button class="chip" type="button" data-prompt="Como economizar?">Como economizar?</button>
+              <button class="chip" type="button" data-prompt="Contas de exemplo">Contas de exemplo</button>
+              <button class="chip" type="button" data-prompt="Como economizar (exemplo)?">Como economizar?</button>
             </div>
             <form class="composer" id="composer">
               <label class="sr-only" for="prompt">Escreva sua mensagem para o Lume</label>
@@ -382,7 +402,7 @@
 
     <aside class="insights-panel" aria-label="Painel financeiro">
       <section class="panel-card">
-        <h2>Últimas transações</h2>
+        <h2>Últimas transações (EXEMPLO)</h2>
         <div class="tx">
           <img src="assets/tx-logo-1.webp" alt="" />
           <div><strong>Delivery de comida</strong><span>Alimentação · 28 de Jun</span></div>
@@ -396,7 +416,7 @@
       </section>
 
       <section class="panel-card">
-        <h2>Insights financeiros</h2>
+        <h2>Insights financeiros (EXEMPLO)</h2>
         <div class="insight-card">
           <img src="assets/insights.webp" alt="" />
           <div><strong>Você economizou 18% este mês</strong><span>Os agentes identificaram novas oportunidades.</span></div>
