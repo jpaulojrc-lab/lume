@@ -28,7 +28,7 @@
       <h1 class="auth__title">Cadastre-se <span class="accent">grátis!</span></h1>
       <p class="auth__lead">Sua conta em segundos. Tudo que o Lume faz, liberado de verdade.</p>
 
-      <form class="auth__form" id="register-form" novalidate>
+      <form class="auth__form" id="register-form" novalidate onsubmit="return false;">
         <div class="field">
           <label class="field__label" for="cellphone">Número de Celular</label>
           <div class="field__control">
@@ -60,29 +60,30 @@
   </div>
 
   <script>
+    // Demonstração: nenhum dado é enviado; o submit nunca navega via GET.
     (function () {
-      var form = document.getElementById('register-form');
-      if (!form) return;
+      function init() {
+        var form = document.getElementById('register-form');
+        if (!form) return;
 
-      form.addEventListener('submit', function (event) {
-        event.preventDefault(); // Nenhum dado sai do navegador.
+        form.addEventListener('submit', function (event) {
+          event.preventDefault(); // Antes de qualquer redirecionamento.
 
-        var notice = document.getElementById('auth-demo');
-        if (notice) {
-          notice.textContent = 'Demonstração — nenhum dado é enviado. Abrindo o chat…';
-          notice.classList.add('auth__demo--active');
-        }
+          var notice = document.getElementById('auth-demo');
+          if (notice) {
+            notice.textContent = 'Demonstração — nenhum dado é enviado. Abrindo o chat…';
+            notice.classList.add('auth__demo--active');
+          }
 
-        var button = form.querySelector('button[type="submit"]');
-        if (button) {
-          button.disabled = true;
-          button.textContent = 'Abrindo o chat…';
-        }
-
-        window.setTimeout(function () {
           window.location.href = 'chat.html';
-        }, 800);
-      });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
