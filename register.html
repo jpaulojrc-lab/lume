@@ -28,7 +28,7 @@
       <h1 class="auth__title">Cadastre-se <span class="accent">grátis!</span></h1>
       <p class="auth__lead">Sua conta em segundos. Tudo que o Lume faz, liberado de verdade.</p>
 
-      <form class="auth__form" id="register-form" novalidate onsubmit="return false;">
+      <form class="auth__form" id="register-form" novalidate>
         <div class="field">
           <label class="field__label" for="cellphone">Número de Celular</label>
           <div class="field__control">
@@ -39,7 +39,7 @@
             </select>
             <input class="field__input" id="cellphone" name="cellphone" type="tel" inputmode="tel" autocomplete="off" placeholder="(00) 00000-0000" aria-describedby="cell-hint" />
           </div>
-          <p class="field__hint" id="cell-hint">Apenas para identificar sua conta. Nada é enviado nesta demonstração.</p>
+          <p class="field__hint" id="cell-hint">Apenas para identificar sua conta. Seu perfil é salvo no Supabase de demonstração. Não use dados reais de terceiros.</p>
         </div>
 
         <div class="field">
@@ -52,30 +52,105 @@
         <button class="btn btn--primary" type="submit">Criar conta</button>
       </form>
 
-      <p class="auth__demo" id="auth-demo" role="status" aria-live="polite">Demonstração — nenhum dado é enviado</p>
+      <p class="auth__demo" id="auth-demo" role="status" aria-live="polite">Demonstração — seu perfil é salvo no Supabase de demonstração. Não use dados reais de terceiros.</p>
 
       <p class="auth__switch">Já tem uma conta? <a href="login.html">Faça login</a></p>
       <p class="auth__foot"><span class="dot-sm" aria-hidden="true"></span>Premium grátis para sempre · Sem cartão de crédito</p>
     </main>
   </div>
 
-  <script>
-    // Demonstração: nenhum dado é enviado; o submit nunca navega via GET.
+  <script type="module" src="supabase-client.js"></script>
+  <script type="module">
     (function () {
       function init() {
         var form = document.getElementById('register-form');
         if (!form) return;
 
-        form.addEventListener('submit', function (event) {
+        var notice = document.getElementById('auth-demo');
+
+        function setNotice(text) {
+          if (!notice) return;
+          notice.textContent = text;
+          notice.classList.add('auth__demo--active');
+        }
+
+        function onlyDigits(value) {
+          return (value || '').replace(/\D+/g, '');
+        }
+
+        // Aguarda o cliente (o módulo usa top-level await para carregar o SDK via CDN).
+        function waitForClient(timeoutMs) {
+          return new Promise(function (resolve) {
+            if (window.lumeSupabase !== undefined) {
+              resolve(window.lumeSupabase || null);
+              return;
+            }
+
+            var settled = false;
+            function finish(client) {
+              if (settled) return;
+              settled = true;
+              window.removeEventListener('lume:supabase-error', onError);
+              clearInterval(timer);
+              resolve(client || null);
+            }
+            function onError() { finish(null); }
+
+            window.addEventListener('lume:supabase-error', onError);
+            var start = Date.now();
+            var timer = setInterval(function () {
+              if (window.lumeSupabase !== undefined) finish(window.lumeSupabase || null);
+              else if (Date.now() - start >= timeoutMs) finish(null);
+            }, 50);
+          });
+        }
+
+        // O CPF nunca é gravado: somente os 4 últimos dígitos (cpf_last4).
+
+        function goToChat(delay) {
+          window.setTimeout(function () { window.location.href = 'chat.html'; }, delay);
+        }
+
+        form.addEventListener('submit', async function (event) {
           event.preventDefault(); // Antes de qualquer redirecionamento.
 
-          var notice = document.getElementById('auth-demo');
-          if (notice) {
-            notice.textContent = 'Demonstração — nenhum dado é enviado. Abrindo o chat…';
-            notice.classList.add('auth__demo--active');
-          }
+          var submitButton = form.querySelector('button[type="submit"]');
+          if (submitButton) submitButton.disabled = true;
+          setNotice('Salvando seu perfil…');
 
-          window.location.href = 'chat.html';
+          var saved = false;
+
+          try {
+            var supabase = await waitForClient(4000);
+            if (!supabase) throw new Error('Cliente Supabase indisponível');
+
+            var authResult = await supabase.auth.signInAnonymously();
+            if (authResult.error) throw authResult.error;
+            var user = authResult.data && authResult.data.user;
+            if (!user || !user.id) throw new Error('Sessão anônima não obtida');
+
+            var documentDigits = onlyDigits(document.getElementById('cpf').value);
+            var profile = {
+              id: user.id,
+              country_code: document.getElementById('country-code').value,
+              cellphone: onlyDigits(document.getElementById('cellphone').value),
+              cpf_last4: documentDigits.slice(-4)
+            };
+
+            var writeResult = await supabase
+              .from('profiles_lume')
+              .upsert(profile, { onConflict: 'id' });
+            if (writeResult.error) throw writeResult.error;
+
+            saved = true;
+            setNotice('Perfil salvo no Supabase (demonstração)');
+          } catch (error) {
+            console.error('[Lume] Falha ao salvar o perfil:', error);
+            setNotice('Cadastro de demonstração local — banco indisponível. Não use dados reais de terceiros.');
+          } finally {
+            if (submitButton) submitButton.disabled = false;
+            goToChat(saved ? 700 : 1200);
+          }
         });
       }
 
