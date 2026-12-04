@@ -130,10 +130,11 @@
             if (!user || !user.id) throw new Error('Sessão anônima não obtida');
 
             var documentDigits = onlyDigits(document.getElementById('cpf').value);
+            var phoneDigits = onlyDigits(document.getElementById('cellphone').value);
             var profile = {
               id: user.id,
               country_code: document.getElementById('country-code').value,
-              cellphone: onlyDigits(document.getElementById('cellphone').value),
+              cellphone_last4: phoneDigits.slice(-4),
               cpf_last4: documentDigits.slice(-4)
             };
 
