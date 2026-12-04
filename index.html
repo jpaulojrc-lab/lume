@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lume — uma IA que cuida da sua grana enquanto você cuida da sua vida. Conecte seus bancos, entenda seus gastos e tome decisões melhores. Premium grátis, sempre." />
+  <meta name="theme-color" content="#09090b" />
+  <title>Lume — Assistente Financeiro com IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a class="logo" href="#top" aria-label="Lume — início">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M10 7v18h13" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.2" fill="currentColor"/></svg>
+        </span>
+        <span class="logo__word">lume</span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Navegação principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">Dúvidas</a>
+        <a class="btn btn--small nav__cta" href="#planos">Começar grátis</a>
+      </nav>
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__copy reveal">
+          <p class="eyebrow"><span class="dot"></span> Seu dinheiro, finalmente fazendo sentido</p>
+          <h1>Uma IA que cuida da sua <span class="accent">grana</span> enquanto você cuida da sua vida.</h1>
+          <p class="lead">Eu leio seus extratos, encontro padrões e te conto o que está acontecendo com seu dinheiro — antes de você precisar perguntar.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#planos">Começar agora <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#recursos">Ver como funciona</a>
+          </div>
+          <p class="hero__micro">Premium grátis para sempre · Sem cartão de crédito · Cadastro em 30 segundos</p>
+        </div>
+        <div class="hero__visual reveal">
+          <div class="phone">
+            <div class="phone__notch"></div>
+            <img src="assets/phone.webp" alt="App do Lume mostrando conversa com agentes inteligentes" width="420" height="720" />
+          </div>
+          <div class="float-card float-card--top">
+            <div class="float-card__row">
+              <img src="assets/tx-logo-1.webp" alt="" width="36" height="36" />
+              <div><strong>Delivery de comida</strong><span>Alimentação · 28 de Jun</span></div>
+              <b class="negative">− R$ 42,00</b>
+            </div>
+            <div class="float-card__row">
+              <img src="assets/tx-logo-2.webp" alt="" width="36" height="36" />
+              <div><strong>Hospedagem</strong><span>Viagens · 24 de Jun</span></div>
+              <b class="negative">− R$ 120,00</b>
+            </div>
+            <div class="float-card__label">Últimas transações</div>
+          </div>
+          <div class="float-card float-card--bottom">
+            <img src="assets/insights.webp" alt="" width="120" height="80" />
+            <div><strong>Insights financeiros</strong><span>Você economizou 18% este mês 🎉</span></div>
+          </div>
+          <div class="agent agent--1"><img src="assets/agent-marie.webp" alt="" width="44" height="44" /><span>Marie</span></div>
+          <div class="agent agent--2"><img src="assets/agent-einstein.webp" alt="" width="44" height="44" /><span>Einstein</span></div>
+          <div class="agent agent--3"><img src="assets/agent-galileu.webp" alt="" width="44" height="44" /><span>Galileu</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="container stats__inner reveal">
+        <div class="stat"><strong data-count="100" data-suffix="+">0</strong><span>bancos conectados</span></div>
+        <div class="stat"><strong data-count="800" data-suffix="+">0</strong><span>instituições no Open Finance</span></div>
+        <div class="stat"><strong data-count="30" data-suffix="s">0</strong><span>para começar</span></div>
+        <div class="stat stat--wide"><span class="stat__badge">🛡</span><strong class="stat__text">Seguro</strong><span>criptografia bancária · regulado pelo Bacen</span></div>
+      </div>
+    </section>
+
+    <!-- CONNECT -->
+    <section class="section section--center" id="recursos">
+      <div class="container reveal">
+        <img class="section__icon" src="assets/icon-bank.svg" alt="" width="56" height="56" />
+        <h2>Você conecta as suas contas.<br /><span class="accent">Eu junto tudo em um só lugar.</span></h2>
+        <p class="section__lead">Chega de pular entre apps pra entender sua grana. Aqui fica tudo junto, organizado e fácil de ver.</p>
+        <a class="btn btn--primary" href="#planos">Começar agora <span aria-hidden="true">→</span></a>
+        <div class="connect-shot"><img src="assets/connect.webp" alt="Painel do Lume reunindo contas de diferentes bancos" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section features">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">O que o Lume faz por você</p>
+          <h2>Conecte seus bancos e deixe o Lume <span class="accent">trabalhar por você</span></h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <div class="feature__icon"><img src="assets/icon-chat.svg" alt="" width="32" height="32" /></div>
+            <h3>Conversa natural com IA</h3>
+            <p>“Quanto gastei com delivery esse mês?” “Tô gastando demais?” Pergunte do seu jeito, eu entendo e respondo na hora.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><img src="assets/icon-bank.svg" alt="" width="32" height="32" /></div>
+            <h3>Todos os bancos num lugar só</h3>
+            <p>Mais de 100 bancos diferentes. Conecte todos via Open Finance e veja tudo organizado.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><img src="assets/icon-eye.svg" alt="" width="32" height="32" /></div>
+            <h3>Sabe o que vem pela frente</h3>
+            <p>Parcelas, assinaturas, cobranças duplicadas. Te mostro tudo que vai sair da sua conta e aviso se algo sair do padrão.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><img src="assets/icon-money.svg" alt="" width="32" height="32" /></div>
+            <h3>Crie objetivos financeiros</h3>
+            <p>Quer juntar pra uma viagem? Quitar uma dívida? Crie objetivos e eu acompanho seu progresso automaticamente.</p>
+          </article>
+        </div>
+        <div class="section__cta reveal"><a class="btn btn--primary" href="#planos">Começar grátis <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- SHOWCASES -->
+    <section class="section showcase">
+      <div class="container showcase__row reveal">
+        <div class="showcase__copy">
+          <img class="showcase__shape" src="assets/shape-2.svg" alt="" width="48" height="48" />
+          <h2>Surpresas na fatura?<br /><span class="accent">Não comigo.</span></h2>
+          <p>Eu categorizo cada gasto, identifico cobranças estranhas e organizo tudo pra você nunca ser pego de surpresa no fim do mês.</p>
+          <a class="link-arrow" href="#planos">Começar grátis <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="showcase__media"><img src="assets/surprise-bill.webp" alt="Categorização de gastos no Lume" loading="lazy" /></div>
+      </div>
+      <div class="container showcase__row showcase__row--reverse reveal">
+        <div class="showcase__copy">
+          <img class="showcase__shape" src="assets/shape-3.svg" alt="" width="48" height="48" />
+          <h2>Veja pra onde seu<br /><span class="accent">dinheiro tá indo.</span></h2>
+          <p>Analiso seus gastos automaticamente, encontro padrões e mostro onde dá pra economizar. Sem você precisar abrir planilha nenhuma.</p>
+          <a class="link-arrow" href="#planos">Começar grátis <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="showcase__media"><img src="assets/spending.webp" alt="Análise de gastos do Lume" loading="lazy" /></div>
+      </div>
+      <div class="container showcase__row reveal">
+        <div class="showcase__copy">
+          <img class="showcase__shape" src="assets/shape-5.svg" alt="" width="48" height="48" />
+          <h2>Seus investimentos,<br /><span class="accent">do jeito que deviam ser.</span></h2>
+          <p>Visão clara de tudo que você tem investido, em todos os bancos. Pra entender seu patrimônio hoje e tomar decisões melhores amanhã.</p>
+          <a class="link-arrow" href="#planos">Começar grátis <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="showcase__media"><img src="assets/investments.webp" alt="Visão de investimentos do Lume" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="section security" id="seguranca">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <p class="eyebrow">Sua tranquilidade vem primeiro</p>
+          <h2>O Lume <span class="accent">nunca mexe no seu dinheiro.</span></h2>
+          <p class="section__lead">Ele só lê. Tipo extrato, só que inteligente. Segurança de nível bancário, regulado pelo Banco Central.</p>
+        </div>
+        <div class="security-grid">
+          <article class="feature reveal"><div class="feature__icon"><img src="assets/icon-cash-shield.svg" alt="" width="32" height="32" /></div><h3>Só leitura, zero transações</h3><p>O Lume não pode fazer transferências, pagamentos ou qualquer movimentação. Ele só lê pra te ajudar.</p></article>
+          <article class="feature reveal"><div class="feature__icon"><img src="assets/icon-key.svg" alt="" width="32" height="32" /></div><h3>Sua senha fica com você</h3><p>A conexão é via Open Finance, direto no app do seu banco. O Lume nunca pede, vê ou armazena suas senhas.</p></article>
+          <article class="feature reveal"><div class="feature__icon"><img src="assets/icon-shield-bank.svg" alt="" width="32" height="32" /></div><h3>Criptografia bancária</h3><p>Seus dados são protegidos com a mesma tecnologia que protege suas transações no banco.</p></article>
+          <article class="feature reveal"><div class="feature__icon"><img src="assets/icon-check-shield.svg" alt="" width="32" height="32" /></div><h3>Regulado pelo Banco Central</h3><p>Open Finance é oficial do Banco Central. 800+ instituições participam. O Lume está autorizado.</p></article>
+        </div>
+        <div class="section__cta reveal"><a class="btn btn--primary" href="#planos">Começar grátis <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section pricing" id="planos">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <p class="eyebrow">Um plano. Sem pegadinha.</p>
+          <h2>Premium <span class="accent">grátis para sempre.</span></h2>
+          <p class="section__lead">Tudo que o Lume faz, liberado de verdade. Sem cartão, sem limite de mensagens e sem upgrade obrigatório.</p>
+        </div>
+        <div class="plans plans--single">
+          <article class="plan plan--featured plan--free reveal">
+            <span class="plan__badge">Tudo liberado</span>
+            <p class="plan__tier">Premium</p>
+            <div class="plan__price"><strong class="plan__free">Grátis</strong><span class="period">para sempre</span></div>
+            <p class="plan__desc">Clareza real sobre o seu dinheiro, sem pagar por isso. Conecte todos os seus bancos e converse com até 10 agentes inteligentes.</p>
+            <ul class="plan__list--full">
+              <li>Bancos ilimitados</li>
+              <li>Mensagens ilimitadas</li>
+              <li>Até 10 agentes inteligentes</li>
+              <li>Lembretes de pagamentos</li>
+              <li>Relatórios personalizados</li>
+              <li>Acesso prioritário a novidades</li>
+              <li>Alertas inteligentes avançados</li>
+              <li>Converse no WhatsApp</li>
+              <li>Objetivos financeiros</li>
+              <li>Visão completa de investimentos</li>
+              <li>Segurança de nível bancário</li>
+            </ul>
+            <a class="btn btn--primary btn--large" href="https://pierre.finance/register">Começar grátis <span aria-hidden="true">→</span></a>
+            <p class="plan__footnote">Cadastro em 30 segundos · Sem cartão de crédito · Cancele quando quiser</p>
+          </article>
+        </div>
+        <p class="pricing__note reveal">Acreditamos que clareza financeira não deveria ser privilégio de quem paga. Por isso o Lume é 100% gratuito.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container faq__inner">
+        <div class="section__head reveal">
+          <p class="eyebrow">Dúvidas? A gente responde</p>
+          <h2>As perguntas mais comuns<br />sobre o Lume</h2>
+          <p class="section__lead">Não achou o que procurava? Fale com a gente pelo app.</p>
+        </div>
+        <div class="accordion reveal" id="accordion">
+          <details><summary>Preciso mudar de banco?<span></span></summary><p>Não. Conecte as contas que você já tem pelo Open Finance. Aqui você pode conectar todos os seus bancos, sem limite.</p></details>
+          <details><summary>O que é o Cartão Lume 3%?<span></span></summary><p>É o cartão de crédito Mastercard Black do Lume: zero anuidade, 3% de cashback em compras elegíveis e limite formado pelo valor que você aplica no CDB Lume 106, que rende 106% do CDI com liquidez diária.</p></details>
+          <details><summary>Como faço pra ter o Cartão Lume 3%?<span></span></summary><p>Aplique a partir de R$ 20 mil no CDB Lume 106. O valor aplicado vira o limite do seu cartão. Investiu, tem o cartão.</p></details>
+          <details><summary>Como funciona o cashback de 3%?<span></span></summary><p>Cada compra elegível devolve 3% do valor, que acumula no cartão e abate a fatura quando você quiser.</p></details>
+          <details><summary>O Cartão Lume 3% tem anuidade?<span></span></summary><p>Não. Zero anuidade, sem gasto mínimo e sem valor extra guardado pra manter a isenção.</p></details>
+          <details><summary>Qual é o limite do cartão?<span></span></summary><p>Você que decide. O limite é igual ao valor que você aplica no CDB Lume 106, a partir de R$ 20 mil. Quer mais limite? É só aplicar mais!</p></details>
+          <details><summary>O dinheiro aplicado rende?<span></span></summary><p>Sim. O CDB Lume 106 rende 106% do CDI com liquidez diária, sem teto de valor, e tem a proteção do FGC, de até R$ 250 mil por CPF ou CNPJ.</p></details>
+          <details><summary>O CDB continua rendendo mesmo com o limite em uso?<span></span></summary><p>Sim. O rendimento é sobre o valor total aplicado. Usar o cartão não tira dinheiro do CDB: o valor investido continua rendendo 106% do CDI.</p></details>
+          <details><summary>O Lume é realmente grátis?<span></span></summary><p>Sim. O plano Premium é grátis para sempre, com bancos ilimitados, mensagens ilimitadas e todos os recursos liberados. Sem cartão de crédito e sem upgrade obrigatório.</p></details>
+          <details><summary>Como eu controlo o acesso aos meus dados?<span></span></summary><p>Autorize ou retire o acesso no app do banco. Desconectar não cancela contratos nem antecipa resgates.</p></details>
+          <details><summary>O Lume pode movimentar meu dinheiro?<span></span></summary><p>Sim, com sua autorização e dentro dos limites que você define. Você escolhe o que o Lume pode fazer e quanto ele pode usar. O aplicativo, por padrão, só lê.</p></details>
+          <details><summary>Como falo com o suporte?<span></span></summary><p>Direto pelo app, na conversa com o Lume, ou por contato@lume.finance.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="container cta__inner reveal">
+        <h2>Pronto pra organizar<br />suas finanças?</h2>
+        <p>Comece agora. É rápido, seguro e o Premium é grátis para sempre.</p>
+        <a class="btn btn--primary btn--large" href="https://pierre.finance/register">Começar grátis <span aria-hidden="true">→</span></a>
+        <p class="cta__micro">Segurança bancária · Open Finance · Cadastro em 30 segundos</p>
+      </div>
+    </section>
+
+    <!-- PRESS -->
+    <section class="press">
+      <div class="container reveal">
+        <p class="press__title">Lume na mídia</p>
+        <div class="press__logos">
+          <img src="assets/news-1.webp" alt="Cloudwalk" loading="lazy" />
+          <img src="assets/news-2.webp" alt="Terra" loading="lazy" />
+          <img src="assets/news-3.webp" alt="Finsiders" loading="lazy" />
+          <img src="assets/news-4.webp" alt="Exame" loading="lazy" />
+          <img src="assets/news-5.webp" alt="Estado de Minas" loading="lazy" />
+          <img src="assets/news-6.webp" alt="Fincatch" loading="lazy" />
+          <img src="assets/news-7.webp" alt="Valor Econômico" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a class="logo" href="#top"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M10 7v18h13" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.2" fill="currentColor"/></svg></span><span class="logo__word">lume</span></a>
+        <p class="footer__tag">Uma IA que cuida da sua grana enquanto você cuida da sua vida. Premium grátis, sempre.</p>
+      </div>
+      <nav class="footer__links" aria-label="Links do rodapé">
+        <div><strong>Produto</strong><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#seguranca">Segurança</a></div>
+        <div><strong>Ajuda</strong><a href="#faq">Dúvidas frequentes</a><a href="https://pierre.finance/register">Suporte</a></div>
+        <div><strong>Legal</strong><a href="#top">Privacidade</a><a href="#top">Termos de uso</a></div>
+      </nav>
+    </div>
+    <div class="container footer__bottom"><p>© 2026 Lume. Feito com cuidado para o seu dinheiro.</p><p>Open Finance · Regulado pelo Banco Central</p></div>
+  </footer>
+
+  <button class="to-top" id="to-top" aria-label="Voltar ao topo">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
