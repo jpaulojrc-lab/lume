@@ -11,7 +11,7 @@
   --border-strong: rgba(255, 255, 255, .16);
   --text: #f7f7f8;
   --muted: #a1a1aa;
-  --muted-2: #71717a;
+  --muted-2: #8b8b96;
   --brand: #cfff04;
   --brand-ink: #0b0d0d;
   --blue: #a3bfff;
@@ -33,7 +33,13 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
+.section__icon { width: 56px; }
+.float-card__row img { width: 36px; }
+.float-card--bottom img { width: 120px; }
+.agent img { width: 44px; height: 44px; object-fit: cover; }
+.feature__icon img { width: 28px; }
+.showcase__shape { width: 48px; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
 ::selection { background: var(--brand); color: var(--brand-ink); }
