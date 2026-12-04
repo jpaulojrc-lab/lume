@@ -16,11 +16,18 @@ python -m http.server 8000
 
 | Arquivo | Descrição |
 |---|---|
-| `index.html` | Estrutura semântica de todas as seções (já com a marca Lume e o plano free) |
+| `index.html` | Landing page: estrutura semântica de todas as seções (marca Lume e plano free) |
+| `register.html` | Cadastro local (etapa do fluxo após a landing) |
+| `login.html` | Acesso à conta já criada |
+| `chat.html` | Chat mock do Lume, com todo o plano Premium liberado |
 | `styles.css` | Design system dark (`#09090b` + verde-limão `#cfff04`), responsivo |
 | `script.js` | Menu mobile, FAQ accordion, animações de scroll e contadores |
 | `assets/` | 32 imagens originais do CDN Webflow (clone self-contained) |
 | `_source/` | HTML + CSS originais (referência) |
+
+## Fluxo local
+
+`index.html` (landing) → `register.html` (cadastro) → `chat.html` (chat mock), com `login.html` como atalho para quem já tem conta. Todos os links internos usam caminhos relativos: nenhum botão aponta para o site original do Pierre. O chat é uma simulação local, sem backend, e o plano Premium gratuito fica liberado do início ao fim — sem paywall ou gating.
 
 ## Nome
 
@@ -34,7 +41,7 @@ O antigo bloco de 3 planos (Básico/Pro/Premium, com toggle mensal/anual) foi su
 
 - **Premium — Grátis para sempre**
 - Bancos ilimitados, mensagens ilimitadas, até 10 agentes, lembretes, relatórios, alertas avançados, WhatsApp, objetivos e investimentos
-- Sem cartão de crédito, sem upgrade obrigatório
+- Sem cartão de crédito, sem cobrança extra
 - FAQ atualizado com pergunta específica sobre o plano gratuito
 - Toggle de preço removido (não faz sentido com um único plano free)
 
@@ -51,4 +58,4 @@ O antigo bloco de 3 planos (Básico/Pro/Premium, com toggle mensal/anual) foi su
 
 ## Observações
 
-Os textos e imagens originais pertencem ao Pierre/CloudWalk. O clone é para estudo local. Os botões “Começar grátis” ainda apontam para o cadastro original (`pierre.finance/register`) — troque pelos links reais do Lume quando existirem.
+Os textos e imagens originais pertencem ao Pierre/CloudWalk. O clone é para estudo local. Os botões “Começar grátis” e o link “Suporte” agora apontam para `register.html`, a página de cadastro local — não mais para o cadastro original (`pierre.finance/register`). As páginas `register.html`, `login.html` e `chat.html` são complementos locais criados para fechar o fluxo; o card do plano Premium grátis segue intacto e sem bloqueios.
