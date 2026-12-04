@@ -341,7 +341,7 @@
         </button>
         <div class="topbar__title">
           <h1>Conversa</h1>
-          <p>Exemplo de interface — dados fictícios</p>
+          <p>Exemplo de interface — dados fictícios, que podem vir do Supabase quando disponível</p>
         </div>
         <div class="topbar__right">
           <span class="status">3 agentes de exemplo</span>
@@ -355,7 +355,7 @@
           <div class="thread__inner">
             <div class="demo-banner">
               <strong>Simulação visual — dados de exemplo</strong>
-              <span>Os números, mensagens e agentes abaixo são fictícios. Nada é enviado, salvo ou conectado a uma conta real.</span>
+              <span>Os números, mensagens e agentes abaixo são fictícios por padrão. Quando o Supabase estiver disponível, mensagens e dados podem vir do banco e os envios podem ser salvos.</span>
             </div>
             <p class="day">Hoje · exemplo</p>
 
@@ -394,7 +394,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
               </button>
             </form>
-            <p class="composer__hint">Demonstração local · suas mensagens não são enviadas a lugar algum.</p>
+            <p class="composer__hint">Demonstração visual local · com Supabase disponível, mensagens e dados podem vir do banco e os envios podem ser salvos.</p>
           </div>
         </div>
       </section>
@@ -437,6 +437,7 @@
     </aside>
   </div>
 
+  <script type="module" src="supabase-client.js"></script>
   <script src="chat.js" defer></script>
 </body>
 </html>
